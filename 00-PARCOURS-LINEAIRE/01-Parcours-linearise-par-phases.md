@@ -14,12 +14,12 @@
 | 5 | Python avancé + API FastAPI | `Phase-05-Python-FastAPI/` | API CRUD complète testée (201/401/404/422) |
 | 6 | Laravel + React connecté | `../02-BACKEND-API/Laravel-React/Formation-complete/` | CRUD connecté avec token Sanctum |
 | 7 | Flutter mobile | `../03-MOBILE-FLUTTER/Formation-complete/` | App liste/détail branchée sur l’API |
-| 8 | Docker + déploiement | `../02-BACKEND-API/Docker/Formation-complete/` + `Phase-08` ci-dessous | Projet lancé et déployé ou prêt à déployer |
+| 8 | Docker + déploiement + portfolio | `../02-BACKEND-API/Docker/Formation-complete/` + `Phase-08-Deployement-Portfolio/` (08.1 déployer HTTPS, 08.2 portfolio preuve) | API HTTPS vérifiée par curl (health/données/422/404) + README 30 s |
 | 9 | Architecture, sécurité, tests | `Phase-09-Architecture-Securite-Qualite/` | Expliquer XSS, injection SQL, CORS, couches |
 | 10 | E-commerce / no-code | `../05-E-COMMERCE/Guides-pas-a-pas/` | Boutique test complète |
 | 11 | UX/UI, Git pro, IA encadrée | dossiers existants 01/04/BONUS | Maquette + PR propre + exercice sans IA |
 | 12 | Capstone AcademyShop | `../BONUS-CODES-SOURCES/AcademyShop-FullStack/` | Application complète SQL→API→Web→Mobile→Docker |
-| Final | Bilan, quiz, simulation d’entretien | `Bilans/` | Tu défends chaque projet en 2 minutes |
+| Final | Employabilité (preuves) | `Phase-FINALE-Employabilite/` + `Bilans/` (quiz + checklist 12 preuves) | 12/12 preuves avant de te présenter comme junior autonome |
 
 ## Git n’est pas à la fin
 Tu utiliseras Git dès la Phase 0 sur tes exercices. Le module Git complet (`BONUS-GIT-GITHUB`) sert à approfondir quand ton historique devient réel.

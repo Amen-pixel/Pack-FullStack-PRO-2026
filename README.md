@@ -72,3 +72,5 @@ Chaque phase a une **porte de validation** : tant qu’elle n’est pas réussie
 
 Entrée : `00-PARCOURS-LINEAIRE/01-Parcours-linearise-par-phases.md`.
 
+**Employabilité (honnête)** : ce pack ne suffit pas par la lecture. Il rend employable au niveau junior/stage/freelance **seulement si les 12 preuves** de `00-PARCOURS-LINEAIRE/Phase-FINALE-Employabilite/00-Porte-employabilite-preuves.md` sont réalisées et vérifiables (code exécuté, tests verts, déploiement HTTPS, défense orale).
+
