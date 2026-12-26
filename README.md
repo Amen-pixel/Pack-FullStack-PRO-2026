@@ -73,4 +73,23 @@ Chaque phase a une **porte de validation** : tant qu’elle n’est pas réussie
 Entrée : `00-PARCOURS-LINEAIRE/01-Parcours-linearise-par-phases.md`.
 
 **Employabilité (honnête)** : ce pack ne suffit pas par la lecture. Il rend employable au niveau junior/stage/freelance **seulement si les 12 preuves** de `00-PARCOURS-LINEAIRE/Phase-FINALE-Employabilite/00-Porte-employabilite-preuves.md` sont réalisées et vérifiables (code exécuté, tests verts, déploiement HTTPS, défense orale).
+---
+
+## Bibliothèque de code commentée (v6 — `07-CODE-LIBRARY/`)
+
+Beaucoup de code **exécutable et testé**, avec une leçon longue par famille qui explique chaque bloc, les pièges et les questions de recruteur.
+
+| Dossier | Contenu vérifié localement |
+|---|---|
+| `01-Algorithmique-Structures/` | Dichotomie, tris, BFS/DFS, DP (Python, tests verts) |
+| `02-Python-Avance/` | Décorateurs, context managers, générateurs, concurrence threads/processus, cache LRU + files |
+| `03-Java-Node-Concurrence/` | Java POO + compteurs concurrents + ExecutorService (javac/java verts), Node async |
+| `04-C-Cpp-Rust-Systemes/` | Banque en C/C++/Rust + structures C (gcc/g++/rustc verts) |
+| `05-Reseaux-API-Temps-reel/` | HTTP local réel, URL, REST vs GraphQL simulé, socket TCP, SQL avancé (CTE/fenêtres) |
+| `06-Securite-Crypto/` | Hashing PBKDF2, HMAC, SQL paramétré, JWT HS256 fait main |
+| `07-IA-Data-Machine-Learning/` | Nettoyage pandas, régression, métriques train/test, export CSV |
+| `08-Patrons-Conception/` | Singleton, repository, factory, observer |
+| `09-Go-et-CSharp/` | Squelettes d’étude (toolchains absentes sur le poste de génération : à exécuter après installation) |
+
+Vérification globale : `python3 07-CODE-LIBRARY/verify_all.py` — les 13 démos Python doivent afficher « tous les tests passent ». La CI rejoue cette vérification à chaque push.
 

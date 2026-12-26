@@ -20,6 +20,9 @@ jobs:
         run: python -m pip install -r 00-PARCOURS-LINEAIRE/Phase-05-Python-FastAPI/projet-api-complete/requirements.txt
       - name: Tests Phase 1 (logique Python)
         run: python 00-PARCOURS-LINEAIRE/Phase-01-Logique-algorithmique/demos/algorithmique.py
+      - name: Code Library (toutes les démos Python)
+        run: python 07-CODE-LIBRARY/verify_all.py
+
       - name: Tests API Phase 5 (FastAPI)
         working-directory: 00-PARCOURS-LINEAIRE/Phase-05-Python-FastAPI/projet-api-complete
         run: python -m pytest -q

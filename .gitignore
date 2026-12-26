@@ -7,3 +7,6 @@ __pycache__/
 *.db
 *.log
 .DS_Store
+*.class
+07-CODE-LIBRARY/07-IA-Data-Machine-Learning/ventes_nettoyees.csv
+.pytest_cache/
