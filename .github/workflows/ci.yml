@@ -17,7 +17,9 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Installer les dépendances (API Phase 5)
-        run: python -m pip install -r 00-PARCOURS-LINEAIRE/Phase-05-Python-FastAPI/projet-api-complete/requirements.txt
+        run: |
+          python -m pip install -r 00-PARCOURS-LINEAIRE/Phase-05-Python-FastAPI/projet-api-complete/requirements.txt
+          python -m pip install numpy pandas websockets
       - name: Tests Phase 1 (logique Python)
         run: python 00-PARCOURS-LINEAIRE/Phase-01-Logique-algorithmique/demos/algorithmique.py
       - name: Code Library (toutes les démos Python)
