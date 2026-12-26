@@ -1,0 +1,38 @@
+# API Laravel + MySQL en une commande :
+#   cp .env.example .env   (remplis les secrets)
+#   docker compose up --build
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_DATABASE: ${DB_DATABASE:-app}
+      DB_USERNAME: ${DB_USERNAME:-app}
+      DB_PASSWORD: ${DB_PASSWORD:?définis DB_PASSWORD dans .env}
+    volumes:
+      - ./:/var/www/html   # code monté en dev (en prod : ne pas monter, l'image suffit)
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-app}
+      MYSQL_USER: ${DB_USERNAME:-app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?définis DB_PASSWORD dans .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?définis DB_ROOT_PASSWORD dans .env}
+    volumes:
+      - db_data:/var/lib/mysql   # ← données persistantes, ne jamais supprimer à la légère
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  db_data:

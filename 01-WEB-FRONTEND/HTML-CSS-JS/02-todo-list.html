@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-do list</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+  form { display: flex; gap: .5rem; }
+  input { flex: 1; min-height: 44px; padding: 0 .75rem; }
+  button { min-height: 44px; padding: 0 1rem; cursor: pointer; }
+  li { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; border-bottom: 1px solid #eee; }
+  li .texte { flex: 1; }
+  /* Barre quand fait : on garde le texte (accessibilité : pas seulement la couleur). */
+  .fait .texte { text-decoration: line-through; color: #666; }
+</style>
+</head>
+<body>
+  <h1>Ma liste de tâches</h1>
+  <!-- Le formulaire utilise "submit" : Enter dans le champ ajoute la tâche, sans recharger la page. -->
+  <form id="formulaire">
+    <label class="sr-only" for="saisie">Nouvelle tâche</label>
+    <input id="saisie" placeholder="Ex. relire la fiche CareHub" autocomplete="off">
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <p id="compteur" aria-live="polite">0 tâche</p>
+  <ul id="liste"></ul>
+
+<script>
+  const CLE = 'todo-v1';
+  const listeEl = document.getElementById('liste');
+  const compteurEl = document.getElementById('compteur');
+  const saisieEl = document.getElementById('saisie');
+
+  // ── Données : on charge depuis localStorage (persistant entre deux ouvertures).
+  // JSON.parse peut échouer si les données sont corrompues : on protège avec try/catch.
+  function charger() {
+    try {
+      const brut = localStorage.getItem(CLE);
+      const donnees = brut ? JSON.parse(brut) : [];
+      return Array.isArray(donnees) ? donnees : [];
+    } catch { return []; }
+  }
+  let taches = charger();
+
+  function sauvegarder() {
+    localStorage.setItem(CLE, JSON.stringify(taches));
+  }
+
+  // ── Affichage : on RECONSTRUIT la liste à chaque changement (simple, suffisant ici).
+  // Pour une grande liste, on mettrait à jour seulement l'élément changé (performance).
+  function afficher() {
+    listeEl.replaceChildren();
+    for (const tache of taches) {
+      const li = document.createElement('li');
+      if (tache.fait) li.className = 'fait';
+
+      const caseACocher = document.createElement('input');
+      caseACocher.type = 'checkbox';
+      caseACocher.checked = tache.fait;
+      caseACocher.setAttribute('aria-label', 'Marquer comme fait : ' + tache.texte);
+      caseACocher.addEventListener('change', () => {
+        tache.fait = caseACocher.checked;
+        sauvegarder(); afficher();
+      });
+
+      const span = document.createElement('span');
+      span.className = 'texte';
+      span.textContent = tache.texte; // textContent (pas innerHTML) : aucun XSS possible
+
+      const boutonSuppr = document.createElement('button');
+      boutonSuppr.type = 'button';
+      boutonSuppr.textContent = 'Supprimer';
+      boutonSuppr.addEventListener('click', () => {
+        taches = taches.filter(t => t.id !== tache.id);
+        sauvegarder(); afficher();
+      });
+
+      li.append(caseACocher, span, boutonSuppr);
+      listeEl.append(li);
+    }
+    const restantes = taches.filter(t => !t.fait).length;
+    compteurEl.textContent = `${taches.length} tâche(s) — ${restantes} restante(s)`;
+  }
+
+  document.getElementById('formulaire').addEventListener('submit', (event) => {
+    event.preventDefault(); // empêche le rechargement de la page
+    const texte = saisieEl.value.trim();
+    if (!texte) return;
+    taches.push({ id: crypto.randomUUID(), texte, fait: false });
+    saisieEl.value = '';
+    saisieEl.focus();
+    sauvegarder(); afficher();
+  });
+
+  afficher();
+</script>
+</body>
+</html>

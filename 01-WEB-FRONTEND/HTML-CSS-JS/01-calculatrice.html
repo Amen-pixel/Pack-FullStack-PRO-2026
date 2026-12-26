@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini-calculatrice</title>
+<!-- EXPLICATION : le HTML décrit la STRUCTURE, le CSS l'APPARENCE, le JS le COMPORTEMENT.
+     Ici tout est dans un seul fichier pour apprendre vite. En projet réel, on sépare. -->
+<style>
+  /* Mobile-first : on dessine d'abord pour un petit écran (360 px), puis on agrandit. */
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 420px; padding: 0 1rem; }
+  .ecran { font-size: 2rem; text-align: right; border: 1px solid #ccc; padding: 1rem; border-radius: .5rem; min-height: 3rem; }
+  .touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .5rem; }
+  /* Cibles tactiles >= 44 px : règle d'accessibilité mobile. */
+  button { min-height: 48px; font-size: 1.1rem; border-radius: .5rem; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  button:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+  <h1>Calculatrice</h1>
+  <!-- L'écran est en lecture seule pour l'utilisateur : on affiche, on ne tape pas dedans. -->
+  <div class="ecran" id="ecran" aria-live="polite">0</div>
+
+  <div class="touches" id="touches">
+    <button type="button" data-touche="7">7</button>
+    <button type="button" data-touche="8">8</button>
+    <button type="button" data-touche="9">9</button>
+    <button type="button" data-touche="/">÷</button>
+    <button type="button" data-touche="4">4</button>
+    <button type="button" data-touche="5">5</button>
+    <button type="button" data-touche="6">6</button>
+    <button type="button" data-touche="*">×</button>
+    <button type="button" data-touche="1">1</button>
+    <button type="button" data-touche="2">2</button>
+    <button type="button" data-touche="3">3</button>
+    <button type="button" data-touche="-">−</button>
+    <button type="button" data-touche="0">0</button>
+    <button type="button" data-touche=".">.</button>
+    <button type="button" data-touche="=">=</button>
+    <button type="button" data-touche="+">+</button>
+    <button type="button" data-touche="C" style="grid-column: span 4;">Effacer (C)</button>
+  </div>
+
+<script>
+  // ── État : ce que l'utilisateur a tapé, sous forme de texte (ex. "12+7").
+  const ecran = document.getElementById('ecran');
+  let expression = '';
+
+  // ── Règle de sécurité : JAMAIS eval() avec du texte utilisateur.
+  // On parse nous-mêmes : nombre, opérateur, nombre. Simple et sûr.
+  function calculer(expr) {
+    const m = expr.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)$/);
+    if (!m) return null;
+    const a = Number(m[1]), operateur = m[2], b = Number(m[3]);
+    switch (operateur) {
+      case '+': return a + b;
+      case '-': return a - b;
+      case '*': return a * b;
+      case '/': return b === 0 ? null : a / b; // division par zéro : erreur gérée, pas plantage
+      default: return null;
+    }
+  }
+
+  // Délégation d'événement : un seul écouteur pour toutes les touches.
+  // av*TouchesTag* = plus simple et plus efficace que 17 écouteurs.
+  document.getElementById('touches').addEventListener('click', (event) => {
+    const bouton = event.target.closest('button');
+    if (!bouton) return; // clic dans le vide : on ignore
+    const touche = bouton.dataset.touche;
+
+    if (touche === 'C') { expression = ''; }
+    else if (touche === '=') {
+      const resultat = calculer(expression);
+      expression = resultat === null ? '' : String(resultat);
+      ecran.textContent = resultat === null ? 'Erreur' : String(resultat);
+      return;
+    } else {
+      expression += touche;
+    }
+    ecran.textContent = expression || '0';
+  });
+</script>
+</body>
+</html>

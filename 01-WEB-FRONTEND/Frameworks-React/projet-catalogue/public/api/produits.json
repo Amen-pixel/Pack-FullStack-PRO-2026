@@ -1,0 +1,5 @@
+[
+  { "id": "1", "nom": "Clavier mécanique", "prixCentimes": 4500000, "categorie": "Informatique", "description": "Switchs bleus, rétroéclairage RGB" },
+  { "id": "2", "nom": "Souris sans fil", "prixCentimes": 1500000, "categorie": "Informatique", "description": "Capteur optique 16000 DPI" },
+  { "id": "3", "nom": "Cahier A5", "prixCentimes": 150000, "categorie": "Papeterie", "description": "100 pages lignées" }
+]

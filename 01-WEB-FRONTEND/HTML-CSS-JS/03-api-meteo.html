@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Météo — consommation d'API</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+  .carte { border: 1px solid #ddd; border-radius: 1rem; padding: 1.5rem; margin-top: 1rem; }
+  .erreur { color: #b91c1c; }
+</style>
+</head>
+<body>
+  <h1>Météo du jour</h1>
+
+  <!-- On tape une ville, on lance la recherche. -->
+  <form id="formulaire">
+    <label for="ville">Ville</label>
+    <input id="ville" value="Cotonou" required>
+    <button type="submit">Rechercher</button>
+  </form>
+
+  <!-- Zone de résultat : annonce les changements aux lecteurs d'écran (aria-live). -->
+  <div class="carte" id="resultat" aria-live="polite">Chargez une ville pour voir la météo.</div>
+
+<script>
+  // API météo gratuite SANS clé (Open-Meteo). En projet réel : clé API côté serveur, jamais dans le front.
+  async function chargerMeteo(ville) {
+    // 1) Géocodage : ville -> lat/lon
+    const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr`);
+    if (!geo.ok) throw new Error('Ville introuvable');
+    const geoJson = await geo.json();
+    const lieu = geoJson.results?.[0];
+    if (!lieu) throw new Error('Ville introuvable');
+
+    // 2) Météo actuelle pour ces coordonnées
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lieu.latitude}&longitude=${lieu.longitude}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`;
+    const reponse = await fetch(url);
+    if (!reponse.ok) throw new Error('Météo indisponible');
+    const meteo = (await reponse.json()).current;
+
+    return { ville: lieu.name, pays: lieu.country ?? '', temperature: meteo.temperature_2m, humidite: meteo.relative_humidity_2m };
+  }
+
+  // ── Le pattern à retenir : try / catch / finally autour de TOUS les appels réseau.
+  // async/await rend le code asynchrone lisible comme du synchrone, sans callbacksimbriqués.
+  document.getElementById('formulaire').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const ville = document.getElementById('ville').value.trim();
+    const zone = document.getElementById('resultat');
+    zone.textContent = 'Chargement…';
+    try {
+      const m = await chargerMeteo(ville);
+      zone.innerHTML = `<strong>${m.ville}${m.pays ? ' (' + m.pays + ')' : ''}</strong><br>` +
+        `Température : ${m.temperature} °C<br>Humidité : ${m.humidite} %`;
+    } catch (err) {
+      zone.innerHTML = `<span class="erreur">Impossible de charger la météo : ${err.message}</span>`;
+    }
+  });
+</script>
+</body>
+</html>
