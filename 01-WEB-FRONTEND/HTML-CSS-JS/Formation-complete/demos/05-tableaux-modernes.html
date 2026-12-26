@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçon 05 — Tableaux modernes (ouvre la console F12)</title>
+</head>
+<body>
+  <h1>Leçon 05 — pipeline de données (regarde la console F12)</h1>
+<script>
+  'use strict';
+
+  const produits = [
+    { id: '1', nom: 'Clavier mécanique', prixCentimes: 4_500_000, stock: 3, categorie: 'Informatique' },
+    { id: '2', nom: 'Souris sans fil', prixCentimes: 1_500_000, stock: 0, categorie: 'Informatique' },
+    { id: '3', nom: 'Cahier A5', prixCentimes: 150_000, stock: 40, categorie: 'Papeterie' },
+    { id: '4', nom: 'Écouteurs', prixCentimes: 800_000, stock: 12, categorie: 'Audio' },
+  ];
+
+  const formatPrix = (c) =>
+    new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'XOF' }).format(c / 100);
+
+  // ── map : transformer ──
+  const noms = produits.map(p => p.nom);
+  console.log('Noms :', noms);
+
+  // ── filter : sélectionner ──
+  const enStock = produits.filter(p => p.stock > 0);
+  console.log('En stock :', enStock.map(p => p.nom));
+
+  // ── find : chercher un élément (undefined si absent → protège avec ?. ) ──
+  const cahier = produits.find(p => p.id === '3');
+  console.log('Cahier :', cahier?.nom, cahier ? formatPrix(cahier.prixCentimes) : 'introuvable');
+
+  // ── reduce : résumer (valeur initiale 0 obligatoire pour éviter les surprises) ──
+  const valeurStock = produits.reduce((somme, p) => somme + p.prixCentimes * p.stock, 0);
+  console.log('Valeur du stock :', formatPrix(valeurStock));
+
+  // ── Pipeline complet : filter → tri (copie !) → map ──
+  const topPromo = [...produits]                       // copie : sort() mute l'original !
+    .filter(p => p.stock > 0)
+    .sort((a, b) => b.prixCentimes - a.prixCentimes)   // décroissant
+    .map(p => `${p.nom} — ${formatPrix(p.prixCentimes)}`);
+  console.table(topPromo);
+
+  // ── Comptages par catégorie (accumulateur objet : le patron des stats) ──
+  const parCategorie = {};
+  for (const p of produits) {
+    parCategorie[p.categorie] = (parCategorie[p.categorie] ?? 0) + 1;
+  }
+  console.log('Produits par catégorie :', parCategorie);
+
+  // ── some / every ──
+  console.log('Au moins une rupture ?', produits.some(p => p.stock === 0)); // true
+  console.log('Tous en stock ?', produits.every(p => p.stock > 0));        // false
+</script>
+</body>
+</html>

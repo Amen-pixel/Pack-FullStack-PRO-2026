@@ -1,0 +1,56 @@
+% CV LaTeX — Amen QUENUM (à compiler avec pdflatex, ou via Overleaf)
+% Installation : sudo apt install texlive-latex-recommended texlive-lang-french
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais]{babel}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\geometry{margin=2cm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\textbf{Amen QUENUM}}\\[4pt]
+Développeur Web \& Mobile Full-Stack — React · Laravel · Flutter · Python\\
+\href{https://github.com/Amen-pixel}{github.com/Amen-pixel} · Bénin
+\end{center}
+
+\section*{Profil}
+Développeur full-stack : de la modélisation SQL à l'interface, avec tests et déploiement.
+Applications réelles en production/démonstration : SaaS de clinique, plateforme éducative,
+recrutement, QR codes commerçants, vision par ordinateur.
+
+\section*{Compétences clés}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{Front-end :} HTML/CSS responsive mobile-first, JavaScript/TypeScript, React/Next.js, tests Vitest.
+  \item \textbf{Back-end :} PHP/Laravel (Eloquent, Sanctum), Python/FastAPI, API REST, SQL/MySQL/PostgreSQL.
+  \item \textbf{Mobile :} Flutter/Dart (consommation d'API, stockage local).
+  \item \textbf{Infra \& qualité :} Docker/Compose, Git/GitHub (PR, CI), Linux, déploiement (Render).
+\end{itemize}
+
+\section*{Projets majeurs}
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{CareHub} (Next.js + Laravel + PostgreSQL) — SaaS clinique : rendez-vous anti-conflit,
+        RBAC multi-tenant, rappels SMS/email programmés, preuves PDF, PWA. Tests backend 43/43.
+  \item \textbf{IFRI-MentorLink} (Flask + PostgreSQL + Socket.IO) — mentorat étudiant : documents
+        Cloudinary, notifications multi-canal, attestation PDF + QR vérifiable, temps réel.
+  \item \textbf{Talent Engine} (monorepo TypeScript, NestJS, RLS) — recrutement : campagnes,
+        évaluation, recherche expliquée avec quotas, RGPD complet. ~160 tests d'intégration.
+  \item \textbf{ScanTrack} (Laravel + React, Neon) — QR codes dynamiques : WhatsApp, WiFi, GPS
+        avec consentement, statistiques, PWA.
+  \item \textbf{BudgetWise} (React + TypeScript) — budget personnel 100\,\% local, 9 tests Vitest, GitHub Pages.
+  \item \textbf{Vidéo-Verbalisation} (Python, YOLO/ByteTrack, FastAPI) — estimation de vitesse par
+        homographie + OCR plaques, 28 tests Pytest.
+\end{itemize}
+
+\section*{Formation}
+À compléter : établissement, filière, année + toute certification pertinente.
+
+\section*{Langues}
+Français (courant) · Anglais technique (documentation, code, issues).
+
+\end{document}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma boutique — responsive</title>
+<style>
+  /* ── Les variables : la charte en un seul endroit (change --brand, tout suit) ── */
+  :root {
+    --brand: #2563eb;
+    --surface: #ffffff;
+    --fond: #f8fafc;
+    --texte: #111827;
+    --bordure: #e5e7eb;
+    --rayon: 0.75rem;
+  }
+  * { box-sizing: border-box; } /* inclut les paddings dans les largeurs : moins de surprises */
+  body { margin: 0; font-family: system-ui, sans-serif; background: var(--fond); color: var(--texte); line-height: 1.5; }
+  a { color: var(--brand); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+  /* ── Base = mobile-first : colonne unique, navigation verticale ── */
+  header { background: var(--surface); border-bottom: 1px solid var(--bordure); padding: 1rem; }
+  nav ul { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+  nav a { display: block; padding: .75rem; text-decoration: none; } /* zone tactile large */
+  main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+  .grille { display: grid; grid-template-columns: 1fr; gap: 1rem; } /* 1 colonne sur mobile */
+  .carte { background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 1rem; }
+  .bouton { display: inline-block; min-height: 44px; padding: .65rem 1rem; background: var(--brand); color: #fff; border: 0; border-radius: var(--rayon); cursor: pointer; text-decoration: none; }
+
+  /* ── À partir de 768 px : navigation horizontale ── */
+  @media (min-width: 768px) {
+    header { display: flex; align-items: center; justify-content: space-between; }
+    nav ul { flex-direction: row; margin: 0; }
+  }
+  /* ── À partir de 900 px : grille produits multi-colonnes auto ── */
+  @media (min-width: 900px) {
+    .grille { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    h1 { font-size: 2.25rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <strong>Ma Boutique</strong>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="#produits">Produits</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Des produits simples, bien faits</h1>
+  <section id="produits" aria-labelledby="titre-produits">
+    <h2 id="titre-produits">Nos produits</h2>
+    <div class="grille">
+      <article class="carte"><h3>Clavier mécanique</h3><p>45 000 FCFA — switches bleus, RGB.</p><a class="bouton" href="#contact">Commander</a></article>
+      <article class="carte"><h3>Souris sans fil</h3><p>15 000 FCFA — 16 000 DPI.</p><a class="bouton" href="#contact">Commander</a></article>
+      <article class="carte"><h3>Cahier A5</h3><p>1 500 FCFA — 100 pages.</p><a class="bouton" href="#contact">Commander</a></article>
+      <article class="carte"><h3>Écouteurs</h3><p>8 000 FCFA — Bluetooth 5.3.</p><a class="bouton" href="#contact">Commander</a></article>
+    </div>
+  </section>
+  <section id="avis"><h2>Avis clients</h2><p>« Livraison rapide, produit conforme. » — Awa K.</p></section>
+  <section id="contact"><h2>Contact</h2><p>Écrivez-nous via le formulaire de la leçon 01.</p></section>
+</main>
+<footer><p>Ma Boutique — Cotonou.</p></footer>
+</body>
+</html>

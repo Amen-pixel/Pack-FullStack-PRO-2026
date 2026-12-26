@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçon 07 — fetch : états + annulation</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; }
+  button { min-height: 44px; padding: 0 1rem; cursor: pointer; }
+  .zone { border: 1px solid #ddd; border-radius: .75rem; padding: 1rem; margin-top: 1rem; min-height: 6rem; }
+  .erreur { color: #b91c1c; }
+</style>
+</head>
+<body>
+  <h1>Produits (démo réseau)</h1>
+  <label><input type="checkbox" id="simulerErreur"> Simuler une erreur serveur (500)</label>
+  <p><button type="button" id="recharger">Recharger</button>
+     <span id="etat" aria-live="polite"></span></p>
+  <div class="zone" id="zone">Cliquez sur Recharger.</div>
+
+<script>
+  const zone = document.getElementById('zone');
+  const etat = document.getElementById('etat');
+
+  // ── « API » simulée : latence + erreur optionnelle (en vrai : vrais fetch vers ton backend) ──
+  function fauxAppel(signal) {
+    return new Promise((resolve, reject) => {
+      const duree = 800 + Math.random() * 800;
+      const timer = setTimeout(() => {
+        if (document.getElementById('simulerErreur').checked) {
+          const e = new Error('HTTP 500'); e.status = 500; reject(e);
+        } else {
+          resolve([
+            { nom: 'Clavier mécanique', prix: '45 000 FCFA' },
+            { nom: 'Souris sans fil', prix: '15 000 FCFA' },
+          ]);
+        }
+      }, duree);
+      // Annulation : si l'utilisateur reclique, la requête précédente est abandonnée proprement.
+      signal?.addEventListener('abort', () => { clearTimeout(timer); reject(new DOMException('Annulée', 'AbortError')); });
+    });
+  }
+
+  let controleur = null;
+
+  async function recharger() {
+    controleur?.abort();                          // annule la requête précédente
+    controleur = new AbortController();
+    etat.textContent = 'Chargement…';
+    zone.textContent = '';
+    try {
+      const produits = await fauxAppel(controleur.signal);
+      // Succès : construire le DOM en textContent (anti-XSS), jamais innerHTML avec des données.
+      const ul = document.createElement('ul');
+      for (const p of produits) {
+        const li = document.createElement('li');
+        li.textContent = `${p.nom} — ${p.prix}`;
+        ul.append(li);
+      }
+      zone.replaceChildren(ul);
+      etat.textContent = `${produits.length} produit(s) chargé(s)`;
+    } catch (erreur) {
+      if (erreur.name === 'AbortError') return;  // requête annulée : silencieux (une plus récente arrive)
+      zone.innerHTML = `<span class="erreur">Impossible de charger les produits (${erreur.message}).</span> `;
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = 'Réessayer';
+      btn.addEventListener('click', recharger);
+      zone.append(btn);
+      etat.textContent = 'Erreur';
+    } finally {
+      // finally s'exécute toujours : on éteint le spinner même en cas d'erreur.
+      const annulee = controleur.signal.aborted;
+      if (!annulee) etat.textContent = etat.textContent.replace('Chargement…', '') || 'Prêt';
+    }
+  }
+
+  document.getElementById('recharger').addEventListener('click', recharger);
+</script>
+</body>
+</html>

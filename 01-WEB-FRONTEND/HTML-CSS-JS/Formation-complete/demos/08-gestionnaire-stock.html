@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçon 08 — Gestionnaire de stock (référence)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  th, td { border: 1px solid #ddd; padding: .5rem; text-align: left; }
+  button { min-height: 40px; padding: 0 .75rem; cursor: pointer; }
+  .alerte { color: #b91c1c; font-weight: 700; }
+  form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; }
+  label { display: flex; flex-direction: column; font-size: .9rem; }
+  input { min-height: 40px; padding: 0 .5rem; }
+</style>
+</head>
+<body>
+  <h1>Gestionnaire de stock</h1>
+  <p id="resume" aria-live="polite"></p>
+
+  <form id="formulaire">
+    <label>Nom <input id="nom" required></label>
+    <label>Prix (centimes) <input id="prix" type="number" min="0" required></label>
+    <label>Stock <input id="stock" type="number" min="0" required></label>
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <table>
+    <thead><tr><th>Produit</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
+    <tbody id="corps"></tbody>
+  </table>
+
+<script type="module">
+  // ══════════════════════════════════════════════════════════════════
+  // ORGANISATION CIBLE (3 responsabilités séparées, comme en vrai projet)
+  // 1) calculs.js    → fonctions PURES (testables sans navigateur)
+  // 2) stockage.js   → localStorage (persistance)
+  // 3) app.js        → DOM (affichage + événements)
+  // Ici tout est dans un fichier pour la démo ; dans ton exercice, sépare en modules.
+  // ══════════════════════════════════════════════════════════════════
+
+  // ── 1) CALCULS (purs : mêmes entrées → même sortie, aucun DOM/réseau) ──
+  const valeurStock = (produits) =>
+    produits.reduce((s, p) => s + p.prixCentimes * p.stock, 0);
+
+  const formaterPrix = (centimes) =>
+    new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'XOF' }).format(centimes / 100);
+
+  // ── 2) STOCKAGE (le seul endroit qui connaît localStorage) ──
+  const CLE = 'gestion-stock-v1';
+  function charger() {
+    try {
+      const brut = localStorage.getItem(CLE);
+      const donnees = brut ? JSON.parse(brut) : null;
+      return Array.isArray(donnees) ? donnees : [
+        { id: '1', nom: 'Clavier mécanique', prixCentimes: 4_500_000, stock: 3 },
+        { id: '2', nom: 'Souris sans fil', prixCentimes: 1_500_000, stock: 0 },
+      ];
+    } catch { return []; }
+  }
+  const sauvegarder = (produits) => localStorage.setItem(CLE, JSON.stringify(produits));
+
+  // ── 3) AFFICHAGE + ÉVÉNEMENTS ──
+  let produits = charger();
+  const corps = document.getElementById('corps');
+  const resume = document.getElementById('resume');
+
+  function afficher() {
+    corps.replaceChildren();
+    for (const p of produits) {
+      const tr = document.createElement('tr');
+      const tdNom = document.createElement('td');
+      tdNom.textContent = p.nom;
+      const tdPrix = document.createElement('td');
+      tdPrix.textContent = formaterPrix(p.prixCentimes);
+      const tdStock = document.createElement('td');
+      tdStock.textContent = String(p.stock);
+      if (p.stock < 3) tdStock.className = 'alerte'; // alerte stock faible (visible + texte)
+
+      const tdActions = document.createElement('td');
+      const moins = boutonAction('−', 'diminuer', p.id);
+      const plus = boutonAction('+', 'augmenter', p.id);
+      const suppr = boutonAction('Supprimer', 'supprimer', p.id);
+      tdActions.append(moins, ' ', plus, ' ', suppr);
+
+      tr.append(tdNom, tdPrix, tdStock, tdActions);
+      corps.append(tr);
+    }
+    resume.textContent =
+      `${produits.length} produit(s) · valeur du stock : ${formaterPrix(valeurStock(produits))}` +
+      ` · sauvegardé localement`;
+    sauvegarder(produits);
+  }
+
+  function boutonAction(texte, action, id) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = texte;
+    b.dataset.action = action; b.dataset.id = id;
+    return b;
+  }
+
+  // Délégation : un seul écouteur pour tous les boutons créés dynamiquement.
+  corps.addEventListener('click', (event) => {
+    const cible = event.target.closest('[data-action]');
+    if (!cible) return;
+    const { action, id } = cible.dataset;
+    const produit = produits.find(p => p.id === id);
+    if (action === 'augmenter' && produit) produit.stock += 1;
+    if (action === 'diminuer' && produit) produit.stock = Math.max(0, produit.stock - 1);
+    if (action === 'supprimer') produits = produits.filter(p => p.id !== id);
+    afficher();
+  });
+
+  document.getElementById('formulaire').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const nom = document.getElementById('nom').value.trim();
+    const prix = Number(document.getElementById('prix').value);
+    const stock = Number(document.getElementById('stock').value);
+    if (!nom || !Number.isFinite(prix) || prix < 0) return;
+    produits.push({ id: crypto.randomUUID(), nom, prixCentimes: Math.round(prix), stock: Math.max(0, stock || 0) });
+    event.target.reset();
+    afficher();
+  });
+
+  afficher();
+</script>
+</body>
+</html>

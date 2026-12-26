@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçon 03 — Bases JavaScript (ouvre la console F12)</title>
+</head>
+<body>
+  <h1>Leçon 03 — ouvre la console (F12 → Console)</h1>
+  <p>Tout se passe dans le code ci-dessous. Modifie les valeurs, recharge, observe.</p>
+<script>
+  'use strict'; // mode strict : erreurs au lieu de comportements silencieux bizarres
+
+  // ── 1. Variables ──
+  const TAUX_TVA = 0.18;
+  let stock = 3;
+  console.log('Stock initial :', stock);
+
+  // ── 2. Conditions avec early returns ──
+  function statutStock(qte) {
+    if (qte <= 0) return 'rupture';
+    if (qte < 5) return 'stock faible';
+    return 'en stock';
+  }
+  console.log('Statut (3) :', statutStock(3));   // stock faible
+  console.log('Statut (12) :', statutStock(12)); // en stock
+
+  // ── 3. Fonctions pures : calculs testables sans DOM ni réseau ──
+  const totalCentimes = (prixCentimes, quantite) => prixCentimes * quantite;
+  const avecTVA = (centimes) => Math.round(centimes * (1 + TAUX_TVA));
+  const formatPrix = (centimes) =>
+    new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'XOF' }).format(centimes / 100);
+
+  console.log('2 claviers à 45 000 FCFA TTC :', formatPrix(avecTVA(totalCentimes(4_500_000, 2))));
+
+  // ── 4. Boucle for...of sur un tableau d'objets ──
+  const produits = [
+    { nom: 'Clavier', prixCentimes: 4_500_000, stock: 3 },
+    { nom: 'Souris', prixCentimes: 1_500_000, stock: 0 },
+    { nom: 'Cahier', prixCentimes: 150_000, stock: 40 },
+  ];
+  for (const p of produits) {
+    console.log(p.nom, '→', statutStock(p.stock), '·', formatPrix(p.prixCentimes));
+  }
+
+  // ── 5. Le piège flottant (pourquoi les centimes entiers) ──
+  console.log('0.1 + 0.2 =', 0.1 + 0.2, '(≠ 0.3 !) — d’où les centimes entiers.');
+  console.log('En centimes : 10 + 20 =', 10 + 20, 'centimes = exactement 30.');
+</script>
+</body>
+</html>

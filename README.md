@@ -37,3 +37,27 @@ L'IA sert à *vérifier et expliquer*, jamais à écrire à ta place sans que tu
 
 ---
 *Auteur : Amen QUENUM — Pack généré le 26 décembre 2026.*
+---
+
+## Formation complète (v3 — leçons codées, pas de résumés)
+
+Ce pack contient une **formation progressive complète** : chaque leçon = concept expliqué + démo exécutable commentée ligne par ligne + « À toi » + exercice chronométré sans IA + correction + auto-test.
+
+| Parcours | Entrée |
+|---|---|
+| HTML/CSS/JS (8 leçons + 8 démos + exercices corrigés) | `01-WEB-FRONTEND/HTML-CSS-JS/Formation-complete/00-Comment-suivre-cette-formation.md` |
+| React (composants/état/effets, tests, routage) | `01-WEB-FRONTEND/Frameworks-React/Formation-complete/` |
+| UX/UI & Figma | `01-WEB-FRONTEND/UX-UI-Figma/Guide-Figma-pas-a-pas.md` |
+| SQL (leçons 01–02 + 101 requêtes + schéma) | `02-BACKEND-API/Bases-de-donnees-SQL/Formation-complete/` |
+| POO (banque Python exécutable + comparaisons) | `02-BACKEND-API/POO-Python-Java-C-Cpp/projet-banque/` |
+| Laravel → React connecté | `02-BACKEND-API/Laravel-React/Formation-complete/` |
+| Docker de zéro | `02-BACKEND-API/Docker/Formation-complete/` |
+| Flutter (Dart/widgets, API/token/état) | `03-MOBILE-FLUTTER/Formation-complete/` |
+| Copilot pas à pas + prompts prêts à copier | `04-IA-CODAGE/` |
+| WooCommerce / Shopify / Carrd pas à pas | `05-E-COMMERCE/Guides-pas-a-pas/` |
+| Git pas à pas + modèle Kanban | `BONUS-GIT-GITHUB/Formation-Git/` |
+| CV LaTeX + grille tarifaire FCFA (CSV) | `BONUS-CARRIERE/` |
+| Capstone AcademyShop (SQL→Laravel→React→Flutter→Docker) | `BONUS-CODES-SOURCES/AcademyShop-FullStack/PROJET-FIL-ROUGE.md` |
+
+**Commence par** `01-WEB-FRONTEND/HTML-CSS-JS/Formation-complete/00-Comment-suivre-cette-formation.md`, fais la Leçon 01, puis la Leçon 02, etc. — dans l'ordre, sans sauter.
+

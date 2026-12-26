@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçon 06 — Formulaires & validation</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+  label { display: block; margin-top: 1rem; font-weight: 600; }
+  input { width: 100%; min-height: 44px; padding: 0 .75rem; margin-top: .25rem; box-sizing: border-box; }
+  input[aria-invalid="true"] { border: 2px solid #b91c1c; }
+  .erreur-champ { color: #b91c1c; font-size: .9rem; min-height: 1.2em; margin-top: .25rem; }
+  .resume { border: 1px solid #f59e0b; background: #fffbeb; border-radius: .5rem; padding: 1rem; margin-top: 1rem; }
+  button { min-height: 44px; padding: 0 1.25rem; margin-top: 1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Inscription</h1>
+  <form id="formulaire" novalidate>
+    <!-- novalidate : on gère nos propres messages (sinon le navigateur affiche les siens, incohérents) -->
+    <label for="nom">Nom complet</label>
+    <input id="nom" name="nom" autocomplete="name">
+    <p class="erreur-champ" id="err-nom" aria-live="polite"></p>
+
+    <label for="email">Adresse e-mail</label>
+    <input id="email" name="email" type="email" autocomplete="email">
+    <p class="erreur-champ" id="err-email" aria-live="polite"></p>
+
+    <label for="motdepasse">Mot de passe (8 caractères minimum)</label>
+    <input id="motdepasse" name="motdepasse" type="password" autocomplete="new-password">
+    <p class="erreur-champ" id="err-motdepasse" aria-live="polite"></p>
+
+    <label for="confirmation">Confirmer le mot de passe</label>
+    <input id="confirmation" name="confirmation" type="password" autocomplete="new-password">
+    <p class="erreur-champ" id="err-confirmation" aria-live="polite"></p>
+
+    <label style="font-weight:400"><input type="checkbox" id="conditions" style="width:auto;min-height:auto"> J'accepte les conditions d'utilisation</label>
+    <p class="erreur-champ" id="err-conditions" aria-live="polite"></p>
+
+    <div id="resume"></div>
+    <button type="submit" id="bouton">Créer mon compte</button>
+  </form>
+
+<script>
+  const form = document.getElementById('formulaire');
+
+  // ── Validation : retourne un objet { champ: message } — vide = tout va bien ──
+  function valider(donnees) {
+    const erreurs = {};
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donnees.email);
+    if (!donnees.nom.trim()) erreurs.nom = 'Indiquez votre nom complet.';
+    if (!emailOk) erreurs.email = 'Adresse e-mail invalide (ex. awa@exemple.com).';
+    if (donnees.motdepasse.length < 8) erreurs.motdepasse = '8 caractères minimum.';
+    if (donnees.confirmation !== donnees.motdepasse) erreurs.confirmation = 'Les mots de passe ne correspondent pas.';
+    if (!donnees.conditions) erreurs.conditions = 'Vous devez accepter les conditions.';
+    return erreurs;
+  }
+
+  function afficherErreurs(erreurs) {
+    for (const champ of ['nom', 'email', 'motdepasse', 'confirmation', 'conditions']) {
+      const zone = document.getElementById('err-' + champ);
+      const input = document.getElementById(champ === 'conditions' ? 'conditions' : champ);
+      zone.textContent = erreurs[champ] ?? '';
+      if (input) input.setAttribute('aria-invalid', erreurs[champ] ? 'true' : 'false');
+    }
+    const liste = Object.values(erreurs);
+    document.getElementById('resume').innerHTML = liste.length
+      ? `<div class="resume"><strong>${liste.length} erreur(s) :</strong><ul>${liste.map(e => `<li>${e}</li>`).join('')}</ul></div>`
+      : '';
+  }
+
+  // ── Simulation d'API serveur : en vrai, un fetch POST vers ton backend Laravel/FastAPI.
+  // Le serveur REVÉRIFIE tout (le client est contournable) et peut répondre 409/422. ──
+  async function envoyerAuServeur(donnees) {
+    await new Promise(r => setTimeout(r, 600)); // latence simulée
+    if (donnees.email.toLowerCase() === 'deja@exemple.com') {
+      const e = new Error('Cette adresse e-mail est déjà utilisée.');
+      e.status = 409;
+      throw e;
+    }
+    return { ok: true };
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const donnees = Object.fromEntries(new FormData(form).entries());
+    donnees.conditions = document.getElementById('conditions').checked;
+
+    const erreurs = valider(donnees);
+    afficherErreurs(erreurs);
+    if (Object.keys(erreurs).length) return; // on n'envoie rien si le client invalide
+
+    const bouton = document.getElementById('bouton');
+    bouton.disabled = true; bouton.textContent = 'Envoi…';
+    try {
+      await envoyerAuServeur(donnees);
+      document.getElementById('resume').innerHTML =
+        `<div class="resume" style="border-color:#16a34a;background:#f0fdf4"><strong>Compte créé pour ${donnees.nom}.</strong> (simulation)</div>`;
+      form.reset();
+    } catch (e) {
+      // Erreur SERVEUR (ex. 409) : on l'affiche comme une erreur de champ.
+      afficherErreurs({ email: e.message });
+    } finally {
+      bouton.disabled = false; bouton.textContent = 'Créer mon compte';
+    }
+  });
+</script>
+</body>
+</html>

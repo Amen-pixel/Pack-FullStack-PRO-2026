@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leçon 04 — DOM & délégation d'événements</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 2rem auto; padding: 0 1rem; }
+  form { display: flex; gap: .5rem; } input { flex: 1; min-height: 44px; padding: 0 .75rem; }
+  button { min-height: 44px; padding: 0 1rem; cursor: pointer; }
+  li { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; border-bottom: 1px solid #eee; }
+  .fait span { text-decoration: line-through; color: #666; }
+</style>
+</head>
+<body>
+  <h1>To-do — un seul écouteur pour toute la liste</h1>
+  <form id="formulaire">
+    <label for="saisie">Nouvelle tâche</label>
+    <input id="saisie" autocomplete="off" placeholder="Ex. relire la leçon 04">
+    <button type="submit">Ajouter</button>
+  </form>
+  <p id="compteur" aria-live="polite"></p>
+  <ul id="liste"></ul>
+
+<script>
+  // ── État : la source de vérité est ce tableau. L'écran n'est qu'un reflet. ──
+  let taches = [
+    { id: '1', texte: 'Lire la leçon DOM', fait: true },
+    { id: '2', texte: 'Tester la délégation', fait: false },
+  ];
+
+  const listeEl = document.getElementById('liste');
+  const compteurEl = document.getElementById('compteur');
+
+  // ── Rendu : reconstruire la liste à chaque changement (simple et suffisant ici) ──
+  function afficher() {
+    listeEl.replaceChildren(); // vide la liste proprement
+    for (const tache of taches) {
+      const li = document.createElement('li');
+      if (tache.fait) li.className = 'fait';
+
+      const coche = document.createElement('input');
+      coche.type = 'checkbox';
+      coche.checked = tache.fait;
+      coche.dataset.action = 'basculer';   // data-action lu par le délégué ci-dessous
+      coche.dataset.id = tache.id;
+
+      const span = document.createElement('span');
+      span.style.flex = '1';
+      span.textContent = tache.texte;      // textContent : AUCUN XSS possible
+
+      const suppr = document.createElement('button');
+      suppr.type = 'button';
+      suppr.textContent = 'Supprimer';
+      suppr.dataset.action = 'supprimer';
+      suppr.dataset.id = tache.id;
+
+      li.append(coche, span, suppr);
+      listeEl.append(li);
+    }
+    const restantes = taches.filter(t => !t.fait).length;
+    compteurEl.textContent = `${taches.length} tâche(s) — ${restantes} restante(s)`;
+  }
+
+  // ── LE patron clé : UN écouteur sur le parent, qui route selon data-action. ──
+  // Avantages : fonctionne pour les éléments créés après coup, pas de doublons,
+  // un seul endroit à déboguer. C'est LE pattern des listes dynamiques pro.
+  listeEl.addEventListener('click', (event) => {
+    const cible = event.target.closest('[data-action]');
+    if (!cible) return;
+    const { action, id } = cible.dataset;
+    if (action === 'supprimer') {
+      taches = taches.filter(t => t.id !== id);
+    } else {
+      // 'basculer' : le clic sur la case a déjà changé son état visuel ;
+      // on resynchronise l'état JS puis on réaffiche pour être cohérent.
+      const tache = taches.find(t => t.id === id);
+      if (tache) tache.fait = cible.checked;
+    }
+    afficher();
+  });
+
+  document.getElementById('formulaire').addEventListener('submit', (event) => {
+    event.preventDefault(); // pas de rechargement de page
+    const saisie = document.getElementById('saisie');
+    const texte = saisie.value.trim();
+    if (!texte) return;
+    taches.push({ id: crypto.randomUUID(), texte, fait: false });
+    saisie.value = '';
+    afficher();
+  });
+
+  afficher();
+</script>
+</body>
+</html>
