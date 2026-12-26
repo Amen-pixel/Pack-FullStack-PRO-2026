@@ -26,6 +26,7 @@ DEMOS_PYTHON = [
     "07-IA-Data-Machine-Learning/data_ml.py",
     "07-IA-Data-Machine-Learning/pandas_analyse.py",
     "08-Patrons-Conception/patrons.py",
+    "15-API-REST-Complete-Python/api_complete.py",
 ]
 
 

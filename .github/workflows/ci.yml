@@ -29,6 +29,34 @@ jobs:
         working-directory: 00-PARCOURS-LINEAIRE/Phase-05-Python-FastAPI/projet-api-complete
         run: python -m pytest -q
 
+  code-library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Java (collections, concurrence, executor)
+        run: |
+          javac -d /tmp/classe-java 07-CODE-LIBRARY/11-Java-Avance/*.java 07-CODE-LIBRARY/03-Java-Node-Concurrence/*.java
+          java -cp /tmp/classe-java CollectionsStreams
+          java -cp /tmp/classe-java ConcurrentCounter
+          java -cp /tmp/classe-java ExecutorServiceAvance
+          java -cp /tmp/classe-java Banque
+      - name: C / C++ (banque, structures, STL)
+        run: |
+          gcc -std=c11 -Wall -Wextra -o /tmp/banque_c 07-CODE-LIBRARY/04-C-Cpp-Rust-Systemes/banque.c && /tmp/banque_c
+          gcc -std=c11 -Wall -Wextra -o /tmp/structures_c 07-CODE-LIBRARY/04-C-Cpp-Rust-Systemes/structures.c && /tmp/structures_c
+          g++ -std=c++17 -Wall -Wextra -o /tmp/banque_cpp 07-CODE-LIBRARY/04-C-Cpp-Rust-Systemes/banque.cpp && /tmp/banque_cpp
+          g++ -std=c++17 -Wall -Wextra -o /tmp/stl_templates 07-CODE-LIBRARY/13-Cpp-Avance/stl_templates.cpp && /tmp/stl_templates
+      - name: Rust (rustc)
+        run: |
+          rustc -O 07-CODE-LIBRARY/04-C-Cpp-Rust-Systemes/banque.rs -o /tmp/banque_rs && /tmp/banque_rs
+          rustc -O 07-CODE-LIBRARY/14-Rust-Avance/ownership.rs -o /tmp/ownership_rs && /tmp/ownership_rs
+      - name: Node (event loop)
+        run: node 07-CODE-LIBRARY/12-Node-Avance/event_loop.mjs
+
   web:
     runs-on: ubuntu-latest
     steps:
