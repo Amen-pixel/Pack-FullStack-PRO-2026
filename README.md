@@ -12,7 +12,7 @@ chaque ligne de code à un recruteur.
 
 | Dossier | Contenu |
 |---|---|
-| `00-DEMARRAGE/` | Guide de démarrage + plan 90 jours + méthode anti-dépendance IA |
+| `00-PARCOURS-LINEAIRE/` | **Parcours obligatoire Phase 0 → 12** (terminal, logique, FastAPI, architecture/sécu/tests, bilans) — lis d’abord `00-Lis-moi-dabord-professeur.md` |
 | `01-WEB-FRONTEND/` | HTML/CSS/JS, React, responsive, accessibilité |
 | `02-BACKEND-API/` | Python, SQL, API REST, Laravel, Docker, sécurité |
 | `03-MOBILE-FLUTTER/` | Dart, Flutter, connexion API |
@@ -31,9 +31,9 @@ L'IA sert à *vérifier et expliquer*, jamais à écrire à ta place sans que tu
 
 ## Par où commencer ?
 
-1. Ouvre `00-DEMARRAGE/Guide-de-demarrage.md` et suis le plan semaine par semaine.
-2. Fais les TP dans l'ordre. Coche les cases dans `00-DEMARRAGE/journal-progression.md`.
-3. Avant un entretien, révise `ENTRETIENS-PROJETS/` (30 min par projet).
+1. Ouvre `00-PARCOURS-LINEAIRE/00-Lis-moi-dabord-professeur.md`, puis `01-Parcours-linearise-par-phases.md`.
+2. Fais les phases **dans l’ordre** et valide chaque porte dans `Bilans/Bilan-par-phases-et-portes.md`.
+3. `00-DEMARRAGE/` reste utile comme jungle d’erreurs et méthode anti-dépendance ; `ENTRETIENS-PROJETS/` sert avant les entretiens.
 
 ---
 *Auteur : Amen QUENUM — Pack généré le 26 décembre 2026.*
@@ -60,4 +60,15 @@ Ce pack contient une **formation progressive complète** : chaque leçon = conce
 | Capstone AcademyShop (SQL→Laravel→React→Flutter→Docker) | `BONUS-CODES-SOURCES/AcademyShop-FullStack/PROJET-FIL-ROUGE.md` |
 
 **Commence par** `01-WEB-FRONTEND/HTML-CSS-JS/Formation-complete/00-Comment-suivre-cette-formation.md`, fais la Leçon 01, puis la Leçon 02, etc. — dans l'ordre, sans sauter.
+---
+
+## Parcours linéaire obligatoire (v4 — commence ici)
+
+Ne commence plus par les modules au hasard. **Commence par `00-PARCOURS-LINEAIRE/00-Lis-moi-dabord-professeur.md`.**
+
+Ordre imposé : Terminal/Web/débogage → logique Python → HTML/CSS/JS → TypeScript/React → SQL → FastAPI → Laravel → Flutter → Docker/déploiement → architecture/sécurité/tests → e-commerce → UX/Git/IA → capstone AcademyShop.
+
+Chaque phase a une **porte de validation** : tant qu’elle n’est pas réussie, tu restes sur la phase. La lecture seule ne valide rien ; seul le code exécutable, les tests verts et l’explication à voix haute valident.
+
+Entrée : `00-PARCOURS-LINEAIRE/01-Parcours-linearise-par-phases.md`.
 

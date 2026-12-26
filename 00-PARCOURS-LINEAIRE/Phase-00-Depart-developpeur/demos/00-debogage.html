@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-labo débogage — Phase 0.3</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    button { min-height: 44px; padding: 0 1rem; cursor: pointer; }
+    #sortie { border: 1px solid #ddd; border-radius: .75rem; padding: 1rem; margin-top: 1rem; min-height: 4rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Mini-labo débogage</h1>
+  <p>Ouvre la console (<strong>F12</strong>), puis clique sur les boutons dans l’ordre.</p>
+  <p>
+    <button id="btn-erreur" type="button">1. Déclencher une erreur volontaire</button>
+    <button id="btn-corrige" type="button">2. Version corrigée</button>
+    <button id="btn-404" type="button">3. Simuler une ressource absente</button>
+  </p>
+  <div id="sortie" aria-live="polite">Le résultat s’affichera ici.</div>
+
+<script>
+  const sortie = document.getElementById('sortie');
+  const produits = [
+    { id: 1, nom: 'Clavier mécanique' },
+    { id: 2, nom: 'Souris sans fil' }
+  ];
+
+  // 1) Erreur volontaire : find() retourne undefined pour id=999.
+  // Lis la console : le message, le fichier et la ligne expliquent le problème.
+  document.getElementById('btn-erreur').addEventListener('click', () => {
+    const produit = produits.find(p => p.id === 999);
+    // Décommente la ligne suivante seulement si tu veux voir la page échouer :
+    // sortie.textContent = produit.nom;
+    console.log('Valeur de produit pour id=999 :', produit);
+    sortie.textContent = 'Regarde la console : produit vaut undefined.\n' +
+      'C’est pour cela que produit.nom déclencherait TypeError.';
+  });
+
+  // 2) Correction professionnelle : tester avant d’utiliser.
+  document.getElementById('btn-corrige').addEventListener('click', () => {
+    const produit = produits.find(p => p.id === 999);
+    sortie.textContent = produit
+      ? produit.nom
+      : 'Produit introuvable : aucun produit ne porte l’identifiant 999.';
+    console.log('Cas corrigé, aucun plantage :', sortie.textContent);
+  });
+
+  // 3) 404 simulé : en vrai, fetch() ne rejette pas sur 404 ; il faut tester response.ok.
+  document.getElementById('btn-404').addEventListener('click', async () => {
+    sortie.textContent = 'Simulation : le serveur répondrait HTTP 404.\n' +
+      'Dans une vraie API : if (!response.ok) throw new Error("HTTP " + response.status);';
+    console.log('Statut simulé : 404 — ressource introuvable.');
+  });
+</script>
+</body>
+</html>
